@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+Telugu:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #800020; /* Elegant Burgundy */
+            --accent-color: #d4af37;  /* Premium Gold */
+            --bg-light: #fffaf0;      /* Floral White */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        .telugu-text {
+            font-family: 'Noto Serif Telugu', serif;
+        }
+
+        .wedding-title {
+            font-family: 'Great Vibes', cursive;
+            color: var(--accent-color);
+            font-size: 3.5rem;
+        }
+
+        /* Language Selection Screen */
+        #language-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('j_m.png') no-repeat center center/cover;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .lang-btn {
+            background-color: var(--accent-color);
+            color: #000;
+            font-weight: 600;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            padding: 12px 35px;
+            margin: 10px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+        }
+
+        .lang-btn:hover {
+            background-color: transparent;
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        /* Main Content Layout */
+        #main-content {
+            display: none; /* Hidden initially */
+        }
+
+        /* Sticky Navbar */
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .navbar-brand, .nav-link {
+            color: var(--accent-color) !important;
+            font-weight: 500;
+        }
+        .nav-link:hover {
+            color: #fff !important;
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 80px 20px;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .couple-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-color);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .icon-box {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .card-custom {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--accent-color);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .venueimage{
+            width:200px;
+            height:170px;
+        }
+
+        .family-image{
+            width:100%;
+            height:100%;
+            margin-top: 20px;
+        }
+
+        /* Footer / Back Button */
+        .back-to-lang {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. LANGUAGE SELECTION SCREEN -->
+    <div id="language-screen">
+        <h1 class="wedding-title mb-2">Save the Date</h1>
+        <p class="fs-4 mb-4 text-light">Welcome to our Wedding</p>
+        <div class="d-flex flex-column flex-sm-row">
+            <button class="btn lang-btn" onclick="selectLanguage('en')">English</button>
+            <button class="btn lang-btn telugu-text" onclick="selectLanguage('te')">తెలుగు</button>
+        </div>
+    </div>
+
+    <!-- 2. MAIN WEBSITE CONTENT -->
+    <div id="main-content">
+        
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg sticky-top navbar-dark">
+            <div class="container">
+                <a class="navbar-brand wedding-title fs-3" href="#" id="nav-logo">Wedding</a>
+                <!-- <button class="navbar-toggler" type="text/all" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button> -->
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav text-center">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#bride-groom" id="nav-couple"><i class="fa-solid fa-heart me-1"></i> Couple</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#venue" id="nav-venue"><i class="fa-solid fa-location-dot me-1"></i> Venue</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#dinner" id="nav-dinner"><i class="fa-solid fa-utensils me-1"></i> Dinner</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Bride & Groom Section -->
+        <section id="bride-groom" class="section container">
+            <h2 class="wedding-title mb-5" id="couple-heading">Bride & Groom</h2>
+            <div class="row w-100 justify-content-center">
+                <!-- Bride -->
+                <div class="col-md-5 d-flex flex-column align-items-center mb-4">
+                    <img src="j.JPG" alt="Bride" class="couple-img">
+                    <h3 id="bride-name" class="fw-bold">Bride Name</h3>
+                    <p class="text-muted" id="bride-sub">D/o. Parents Name</p>
+                </div>
+                <!-- Heart Separator -->
+                <div class="col-md-2 d-flex align-items-center justify-content-center mb-4">
+                    <i class="fa-solid fa-heart text-danger fs-1 animate-pulse"></i>
+                </div>
+                <!-- Groom -->
+                <div class="col-md-5 d-flex flex-column align-items-center mb-4">
+                    <img src="m.JPG" alt="Groom" class="couple-img">
+                    <h3 id="groom-name" class="fw-bold">Groom Name</h3>
+                    <p class="text-muted" id="groom-sub">S/o. Parents Name</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Venue Section -->
+        <section id="venue" class="section bg-white text-center w-100">
+            <div class="container d-flex flex-column align-items-center">
+                <div class="icon-box"><i class="fa-solid fa-map-location-dot"></i></div>
+                <h2 class="fw-bold mb-4" id="venue-heading">Wedding Venue</h2>
+                <div class="card-custom">
+                    <p class="fw-bold text-danger" id="wedding-date">Date: July 02, 2026</p>
+                    <h4 class="color-primary fw-bold" id="venue-title">Sai Alekya Convention Hall</h4>
+                    <p id="venue-details" class="my-3">Near HP Petrol Bunk, Jaggampeta Kakinada Road, Katravulapalli<br>Jaggampeta(M), Kakinada(D).</p>
+                     <img class="venueimage" src="fh.jpeg"/>
+            <img class="venueimage" src="fh2.jpeg"/>
+                    <a href="https://maps.app.goo.gl/AkTR347HEA54N1rv6" target="_blank" class="btn lang-btn btn-sm mt-2" id="maps-btn">
+                        <i class="fa-solid fa-gavel me-1"></i> Google Maps
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dinner Section -->
+        <section id="dinner" class="section container">
+            <div class="icon-box"><i class="fa-solid fa-plate-wheat"></i></div>
+            <h2 class="fw-bold mb-4" id="dinner-heading">Dinner Details</h2>
+            <div class="card-custom">
+                <h4 id="dinner-title" class="fw-bold"></h4>
+                <p id="dinner-time" class="my-3">Dinner will be served from <b>6:00 PM onwards</b>.</p>
+                <p class="text-muted" id="dinner-note">Please join us and bless the newly wedded couple.</p>
+            </div>
+        </section>
+
+        <section class="section bg-white text-center w-100">
+            <div>
+                <h4 id="hosts"><b>The Hosts</b></h4>
+                <img class = "family-image" src="fam.JPG"/>
+            </div>
+        </section>
+    </div>
+
+    <!-- Floating Back Button to change language -->
+    <div class="back-to-lang" onclick="goBackToLanguage()" title="Change Language">
+        <i class="fa-solid fa-language fs-4"></i>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/auto.min.js"></script>
+
+    <!-- Language Switcher Script -->
+    <script>
+        // Data for both languages
+        const content = {
+            en: {
+                isTelugu: false,
+                logo: "Sabbineedi & Polepalli's Wedding",
+                navCouple: "Couple",
+                navVenue: "Venue",
+                navDinner: "Dinner",
+                coupleHeading: "Bride & Groom",
+                groomName: "Polepalli Murali Krishna",
+                groomSub: "S/o. Smt/Sri Polepalli Venkata Ramana & Anantha Lakshmi",
+                brideName: "Sabbineedi Jhansi Divya",
+                brideSub: "D/o. Smt/Sri Sabbineedi Venkata Rao(Srinu) & Sudha Rani",
+                venueHeading: "Auspicious Moment & Wedding Venue",
+                venueTitle: "Sai Alekya Convention Hall",
+                venueDetails: "Near HP Petrol Bunk, Jaggampeta Kakinada Road, Katravulapalli, Jaggampeta(M), Kakinada(D).",
+                weddingDate: "Date: July 02, 2026 | Time: Night 01:51 Early Hours Of Friday ",
+                mapsBtn: "View on Google Maps",
+                dinnerHeading: "Dinner Details",
+                dinnerTitle: "",
+                dinnerTime: "Dinner will be served from 6:00 PM onwards.",
+                dinnerNote: "Please join us and bless the newly wedded couple.",
+                hosthead: "The Hosts"
+            },
+            te: {
+                isTelugu: true,
+                logo: "సబ్బినీడి & పోలేపల్లి వారి వివాహం",
+                navCouple: "వధూవరులు",
+                navVenue: "కళ్యాణ వేదిక",
+                navDinner: "విందు",
+                coupleHeading: "వధూవరులు",
+                groomName: "పోలేపల్లి మురళీ కృష్ణ",
+                groomSub: "తల్లిదండ్రులు: శ్రీమతి & శ్రీ పోలేపల్లి వెంకట రమణ & అనంత లక్ష్మి",
+                brideName: "సబ్బినీడి ఝాన్సీ దివ్య",
+                brideSub: "తల్లిదండ్రులు: శ్రీమతి & శ్రీ సబ్బినీడి వెంకట్రావు(శ్రీను) & సుధా రాణి",
+                venueHeading: "శుభ ముహూర్తం & వేదిక",
+                venueTitle: "సాయి అలేఖ్య కన్వెన్షన్ హాల్",
+                venueDetails: "HP పెట్రోల్ బంక్ దగ్గర, జగ్గంపేట - కాకినాడ రోడ్డు, కాట్రావులపల్లి, జగ్గంపేట (మండలం), కాకినాడ (జిల్లా).",
+                weddingDate: "తేదీ: జూలై 02, 2026 | సమయం: రాత్రి 01:51 గంటలకు, తెల్లవారితే శుక్రవారం.",
+                mapsBtn: "గూగుల్ మ్యాప్స్ లో చూడండి",
+                dinnerHeading: "విందు వివరాలు",
+                dinnerTitle: "",
+                dinnerTime: "సాయంత్రం 6:00 గంటల నుండి కల్యాణ వేదిక వద్ద విందు ప్రారంభం అవుతుంది.",
+                dinnerNote: "మీరు తప్పక విచ్చేసి నూతన వధూవరులను ఆశీర్వదించగలరు.",
+                hosthead: "ఆహ్వానించువారు"
+            }
+        };
+
+        function selectLanguage(lang) {
+            const data = content[lang];
+            
+            // Set Text Content
+            document.getElementById('nav-logo').innerText = data.logo;
+            document.getElementById('nav-couple').innerHTML = `<i class="fa-solid fa-heart me-1"></i> ${data.navCouple}`;
+            document.getElementById('nav-venue').innerHTML = `<i class="fa-solid fa-location-dot me-1"></i> ${data.navVenue}`;
+            document.getElementById('nav-dinner').innerHTML = `<i class="fa-solid fa-utensils me-1"></i> ${data.navDinner}`;
+            
+            document.getElementById('couple-heading').innerText = data.coupleHeading;
+            document.getElementById('groom-name').innerText = data.groomName;
+            document.getElementById('groom-sub').innerText = data.groomSub;
+            document.getElementById('bride-name').innerText = data.brideName;
+            document.getElementById('bride-sub').innerText = data.brideSub;
+            
+            document.getElementById('venue-heading').innerText = data.venueHeading;
+            document.getElementById('venue-title').innerText = data.venueTitle;
+            document.getElementById('venue-details').innerText = data.venueDetails;
+            document.getElementById('wedding-date').innerText = data.weddingDate;
+            document.getElementById('maps-btn').innerHTML = `<i class="fa-solid fa-map-location-dot me-1"></i> ${data.mapsBtn}`;
+            
+            document.getElementById('dinner-heading').innerText = data.dinnerHeading;
+            document.getElementById('dinner-title').innerText = data.dinnerTitle;
+            document.getElementById('dinner-time').innerHTML = data.dinnerTime;
+            document.getElementById('dinner-note').innerText = data.dinnerNote;
+            document.getElementById('hosts').innerText = data.hosthead;
+
+            // Handle Telugu Typography/Fonts
+            if(data.isTelugu) {
+                document.getElementById('main-content').classList.add('telugu-text');
+            } else {
+                document.getElementById('main-content').classList.remove('telugu-text');
+            }
+
+            // Screen Transitions
+            document.getElementById('language-screen').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function goBackToLanguage() {
+            document.getElementById('language-screen').style.display = 'flex';
+            document.getElementById('main-content').style.display = 'none';
+        }
+        </script>
+</body>
+</html>
